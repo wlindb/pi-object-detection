@@ -1,1 +1,1 @@
-# pi-object-detection
+# Pi Object Detection
