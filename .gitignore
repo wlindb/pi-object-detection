@@ -1,0 +1,6 @@
+# Rust build output
+target/
+
+# Local environment variables (including Docker Compose)
+.env
+.env.*.local
