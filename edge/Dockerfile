@@ -1,9 +1,9 @@
-FROM --platform=$BUILDPLATFORM rust:1-bookworm AS builder
+FROM --platform=$BUILDPLATFORM rust:1-trixie AS builder
 
 WORKDIR /app
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends gcc-aarch64-linux-gnu=4:12.2.0-3 libc6-dev-arm64-cross=2.36-8cross1 \
+    && apt-get install -y --no-install-recommends gcc-aarch64-linux-gnu=4:14.2.0-1 libc6-dev-arm64-cross=2.41-11cross1 \
     && rm -rf /var/lib/apt/lists/*
 
 RUN rustup target add aarch64-unknown-linux-gnu
@@ -15,7 +15,7 @@ COPY src ./src
 
 RUN cargo build --locked --release --target aarch64-unknown-linux-gnu
 
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 
 COPY --from=builder /app/target/aarch64-unknown-linux-gnu/release/edge /usr/local/bin/edge
 
