@@ -2,8 +2,8 @@ FROM rust-system-dependencies-base:local AS builder
 
 WORKDIR /app
 
-COPY edge/Cargo.toml edge/Cargo.lock ./
-COPY edge/src ./src
+COPY Cargo.toml Cargo.lock ./
+COPY src ./src
 
 RUN cargo build --locked --release --target aarch64-unknown-linux-gnu
 
