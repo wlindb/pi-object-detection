@@ -71,15 +71,13 @@ jobs:
         with:
           context: edge/docker
           file: edge/docker/rust-system-dependencies-base.Dockerfile
-          push: false
-          load: true
-          tags: rust-system-dependencies-base:local
+          outputs: type=oci,tar=false,dest=${{ runner.temp }}/rust-system-dependencies-base,name=rust-system-dependencies-base:local
       - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: edge
           file: edge/Dockerfile
           build-contexts: |
-            rust-system-dependencies-base:local=docker-image://rust-system-dependencies-base:local
+            rust-system-dependencies-base:local=oci-layout://${{ runner.temp }}/rust-system-dependencies-base
           platforms: linux/arm64
           push: false
           load: true

@@ -1,4 +1,4 @@
-FROM rust-system-dependencies-base:local AS builder
+FROM --platform=$BUILDPLATFORM rust-system-dependencies-base:local AS builder
 
 WORKDIR /app
 
