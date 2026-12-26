@@ -1,0 +1,8 @@
+{
+  "name": "pi-object-detection",
+  "build": {
+    "dockerfile": "../docker/rust-system-dependencies-base.Dockerfile",
+    "context": "../docker"
+  },
+  "workspaceFolder": "/workspaces/pi-object-detection"
+}

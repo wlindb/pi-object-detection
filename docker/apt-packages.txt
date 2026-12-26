@@ -1,0 +1,2 @@
+gcc-aarch64-linux-gnu=4:14.2.0-1
+libc6-dev-arm64-cross=2.41-11cross1
