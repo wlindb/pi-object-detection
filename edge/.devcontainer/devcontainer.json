@@ -4,5 +4,20 @@
     "dockerfile": "../infrastructure/container/rust-system-dependencies-base.Dockerfile",
     "context": "../infrastructure/container"
   },
-  "workspaceFolder": "/workspaces/pi-object-detection"
+  "features": {
+    "ghcr.io/duduribeiro/devcontainer-features/neovim:1": {},
+    "ghcr.io/devcontainers/features/rust:1": {},
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "username": "vscode",
+      "userUid": "1000",
+      "userGid": "1000",
+      "installZsh": true,
+      "installOhMyZsh": true,
+      "upgradePackages": true,
+      "sudoers": false
+    },
+  },
+  "workspaceFolder": "/workspaces/pi-object-detection",
+  "workspaceMount": "type=bind,source=${localWorkspaceFolder},target=/workspaces/pi-object-detection,relabel=private",
+  "remoteUser": "vscode"
 }
