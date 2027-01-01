@@ -1,7 +1,8 @@
-gcc-aarch64-linux-gnu=4:14.2.0-1
-libc6-dev-arm64-cross=2.41-11cross1
 clang=1:19.0-63
+cmake=3.31.6-2
+gcc-aarch64-linux-gnu=4:14.2.0-1
+g++-aarch64-linux-gnu=4:14.2.0-1
 libclang-dev=1:19.0-63
+libc6-dev-arm64-cross=2.41-11cross1
 libopencv-dev=4.10.0+dfsg-5
 pkg-config=1.8.1-4
-libopencv-dev=4.10.0+dfsg-5
