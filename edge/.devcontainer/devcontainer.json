@@ -19,5 +19,9 @@
   },
   "workspaceFolder": "/workspaces/pi-object-detection",
   "workspaceMount": "type=bind,source=${localWorkspaceFolder},target=/workspaces/pi-object-detection,relabel=private",
-  "remoteUser": "vscode"
+  "remoteUser": "vscode",
+  "runArgs": [
+    "--device=/dev/video32:/dev/video0",
+    "--security-opt=label=disable"
+  ]
 }
