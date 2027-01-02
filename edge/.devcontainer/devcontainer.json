@@ -2,7 +2,14 @@
   "name": "pi-object-detection",
   "build": {
     "dockerfile": "../infrastructure/container/rust-system-dependencies-base.Dockerfile",
-    "context": "../infrastructure/container"
+    "context": "../infrastructure/container",
+    "args": {
+      "OPENCV_BUILD_ARCH": "native"
+    }
+  },
+  "containerEnv": {
+    "OpenCV_DIR": "/opt/opencv/lib/cmake/opencv4",
+    "OPENCV_DISABLE_PROBES": "environment,pkg_config,vcpkg_cmake,vcpkg"
   },
   "features": {
     "ghcr.io/duduribeiro/devcontainer-features/neovim:1": {},
@@ -19,5 +26,9 @@
   },
   "workspaceFolder": "/workspaces/pi-object-detection",
   "workspaceMount": "type=bind,source=${localWorkspaceFolder},target=/workspaces/pi-object-detection,relabel=private",
-  "remoteUser": "vscode"
+  "remoteUser": "vscode",
+  "runArgs": [
+    "--device=/dev/video32:/dev/video0",
+    "--security-opt=label=disable"
+  ]
 }
