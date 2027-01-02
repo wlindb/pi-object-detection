@@ -18,21 +18,41 @@ jobs:
   quality:
     name: quality
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: edge
+    env:
+      BASE_IMAGE: rust-system-dependencies-base:ci
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # stable
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
-          toolchain: stable
-          components: rustfmt, clippy
+          context: edge/infrastructure/container
+          file: edge/infrastructure/container/rust-system-dependencies-base.Dockerfile
+          load: true
+          tags: ${{ env.BASE_IMAGE }}
+          cache-from: type=gha,scope=quality-base
+          cache-to: type=gha,scope=quality-base,mode=max
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           workspaces: edge
-      - run: cargo fmt --all -- --check
-      - run: cargo clippy --all-targets --all-features -- -D warnings
-      - run: cargo test --all-features
+      - name: Run quality checks in container
+        run: |
+          mkdir -p "$HOME/.cargo/registry" "$HOME/.cargo/git"
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE/edge:/workspace" \
+            -v "$HOME/.cargo/registry:/usr/local/cargo/registry" \
+            -v "$HOME/.cargo/git:/usr/local/cargo/git" \
+            -w /workspace \
+            -e CARGO_TERM_COLOR \
+            "$BASE_IMAGE" \
+            bash -euxo pipefail -c '
+              rustup component add rustfmt clippy
+              cargo fmt --all -- --check
+              cargo clippy --all-targets --all-features -- -D warnings
+              cargo test --all-features
+            '
+      - name: Restore cache file ownership
+        if: always()
+        run: sudo chown -R "$(id -u):$(id -g)" "$GITHUB_WORKSPACE/edge" "$HOME/.cargo"
 
   security:
     name: security
